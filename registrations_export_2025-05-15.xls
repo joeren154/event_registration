@@ -1,0 +1,22 @@
+<table border='1'><tr>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Phone</th>
+    <th>Event</th>
+    <th>Registration Date</th>
+    <th>Status</th>
+</tr><tr>
+            <td>Joeren Rey Guzman</td>
+            <td>joerenreysegura@gmail.com</td>
+            <td>09669378933</td>
+            <td>Compute Programming</td>
+            <td>2025-05-08</td>
+            <td>approved</td>
+        </tr><tr>
+            <td>Joeren Rey Guzman</td>
+            <td>joerenreysegura@gmail.com</td>
+            <td>09669378933</td>
+            <td>haha</td>
+            <td>2025-05-08</td>
+            <td>approved</td>
+        </tr></table>

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration - Admin Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --dark-primary: #1a1a1a;
+            --dark-secondary: #2d2d2d;
+            --accent-color: #ffd700;
+            --text-color: #333;
+            --error-color: #dc3545;
+            --success-color: #198754;
+        }
+
+        body {
+            background: linear-gradient(135deg, #2b2b2b 0%, #1a1a1a 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .card {
+            border: none;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--dark-primary), var(--dark-secondary));
+            border-radius: 20px 20px 0 0 !important;
+            padding: 2.5rem 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent, rgba(255, 215, 0, 0.1));
+        }
+
+        .card-header h2 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        .card-header .bi-shield-lock {
+            color: var(--accent-color);
+            margin-right: 10px;
+        }
+
+        .card-body {
+            padding: 2.5rem;
+        }
+
+        .form-control {
+            border-radius: 10px;
+            padding: 0.8rem 1rem;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s ease;
+            background-color: #f8f9fa;
+        }
+
+        .form-control:focus {
+            box-shadow: none;
+            border-color: var(--dark-primary);
+            background-color: #fff;
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: var(--text-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .btn-dark {
+            background: linear-gradient(135deg, var(--dark-primary), var(--dark-secondary));
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-dark:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-outline-secondary {
+            border-radius: 10px;
+            padding: 0.6rem 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-secondary:hover {
+            background-color: #f8f9fa;
+        }
+
+        .alert {
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border: none;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Password visibility toggle */
+        .password-container {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #6c757d;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .card-body {
+                padding: 1.5rem;
+            }
+            
+            .card-header {
+                padding: 2rem 1rem;
+            }
+
+            .card-header h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Validation styles */
+        .was-validated .form-control:valid {
+            border-color: #198754;
+            padding-right: calc(1.5em + 0.75rem);
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%23198754' d='M2.3 6.73L.6 4.53c-.4-1.04.46-1.4 1.1-.8l1.1 1.4 3.4-3.8c.6-.63 1.6-.27 1.2.7l-4 4.6c-.43.5-.8.4-1.1.1z'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right calc(0.375em + 0.1875rem) center;
+            background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
+        }
+
+        .was-validated .form-control:invalid {
+            border-color: #dc3545;
+            padding-right: calc(1.5em + 0.75rem);
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='%23dc3545'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='%23dc3545' stroke='none'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right calc(0.375em + 0.1875rem) center;
+            background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
+        }
+
+        .was-validated .form-control:invalid:focus {
+            border-color: #dc3545;
+            box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.25);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-5">
+                <div class="card">
+                    <div class="card-header text-white text-center">
+                        <h2><i class="bi bi-shield-lock"></i>Admin Portal</h2>
+                        <p class="mb-0">Secure access to administration dashboard</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-danger d-none" id="loginErrorAlert" role="alert"></div>
+                        <div class="alert alert-success d-none" id="loginSuccessAlert" role="alert"></div>
+
+                        <form id="adminLoginForm" class="needs-validation" novalidate>
+                            <div class="mb-4">
+                                <label for="adminUsername" class="form-label">Username</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-transparent border-end-0">
+                                        <i class="bi bi-person"></i>
+                                    </span>
+                                    <input type="text" class="form-control border-start-0" id="adminUsername" name="username" required>
+                                    <div class="invalid-feedback">
+                                        Please provide a username.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="adminPassword" class="form-label">Password</label>
+                                <div class="password-container">
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-transparent border-end-0">
+                                            <i class="bi bi-key"></i>
+                                        </span>
+                                        <input type="password" class="form-control border-start-0" id="adminPassword" name="password" required>
+                                        <span class="password-toggle" onclick="togglePassword()">
+                                            <i class="bi bi-eye"></i>
+                                        </span>
+                                        <div class="invalid-feedback">
+                                            Please provide a password.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-grid gap-2 mb-4">
+                                <button type="submit" class="btn btn-dark" id="adminLoginBtn">
+                                    <i class="bi bi-box-arrow-in-right me-2"></i>Login as Admin
+                                </button>
+                                <button class="btn btn-dark d-none" type="button" id="adminLoginLoadingBtn" disabled>
+                                    <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                                    Authenticating...
+                                </button>
+                            </div>
+                        </form>
+
+                        <div class="text-center mb-3">
+                            <button class="btn btn-outline-secondary" id="registerAdminBtn" data-bs-toggle="modal" data-bs-target="#registerAdminModal">
+                                <i class="bi bi-person-plus me-2"></i>Register New Admin
+                            </button>
+                            <a href="login.html" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left me-2"></i>Back to User Login
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Registration Modal -->
+    <div class="modal fade" id="registerAdminModal" tabindex="-1" aria-labelledby="registerAdminModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="registerAdminModalLabel">Register New Admin</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="registerAdminForm">
+                        <div class="mb-3">
+                            <label for="newAdminUsername" class="form-label">Username</label>
+                            <input type="text" class="form-control" id="newAdminUsername" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="newAdminPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="newAdminPassword" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="newAdminEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="newAdminEmail" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Register</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        document.getElementById('registerAdminForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const username = document.getElementById('newAdminUsername').value;
+            const password = document.getElementById('newAdminPassword').value;
+            const email = document.getElementById('newAdminEmail').value;
+
+            const response = await fetch('api/register_admin.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ username, password, email })
+            });
+
+            const result = await response.json();
+            if (result.success) {
+                alert('Admin registered successfully!');
+                // Optionally, reset the form and close the modal
+                document.getElementById('registerAdminForm').reset();
+                $('#registerAdminModal').modal('hide');
+            } else {
+                alert('Error: ' + result.message);
+            }
+        });
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if admin is already logged in
+            if (localStorage.getItem('admin_id')) {
+                window.location.href = 'admin_dashboard.html';
+            }
+
+            // Form validation
+            (function() {
+                'use strict';
+                const forms = document.querySelectorAll('.needs-validation');
+                
+                Array.prototype.slice.call(forms).forEach(function(form) {
+                    form.addEventListener('submit', function(event) {
+                        if (!form.checkValidity()) {
+                            event.preventDefault();
+                            event.stopPropagation();
+                        }
+                        
+                        form.classList.add('was-validated');
+                    }, false);
+                });
+            })();
+
+            // Login form submission
+            const adminLoginForm = document.getElementById('adminLoginForm');
+            const adminLoginBtn = document.getElementById('adminLoginBtn');
+            const adminLoginLoadingBtn = document.getElementById('adminLoginLoadingBtn');
+            const loginErrorAlert = document.getElementById('loginErrorAlert');
+            const loginSuccessAlert = document.getElementById('loginSuccessAlert');
+
+            adminLoginForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+
+                // Hide any existing alerts
+                loginErrorAlert.classList.add('d-none');
+                loginSuccessAlert.classList.add('d-none');
+
+                // Show loading button
+                adminLoginBtn.classList.add('d-none');
+                adminLoginLoadingBtn.classList.remove('d-none');
+
+                const formData = new FormData(adminLoginForm);
+                
+                try {
+                    const response = await fetch('api/admin-login.php', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    const data = await response.json();
+
+                    if (data.success) {
+                        // Show success message
+                        loginSuccessAlert.textContent = data.message;
+                        loginSuccessAlert.classList.remove('d-none');
+
+                        // Store admin data in localStorage
+                        localStorage.setItem('admin_id', data.admin_id);
+                        localStorage.setItem('admin_username', data.username);
+
+                        // Redirect to admin dashboard
+                        setTimeout(() => {
+                            window.location.href = 'admin_dashboard.html';
+                        }, 1500);
+                    } else {
+                        // Show error message
+                        loginErrorAlert.textContent = data.message || 'Login failed';
+                        loginErrorAlert.classList.remove('d-none');
+                        
+                        // Show login button again
+                        adminLoginBtn.classList.remove('d-none');
+                        adminLoginLoadingBtn.classList.add('d-none');
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    loginErrorAlert.textContent = 'An error occurred. Please try again.';
+                    loginErrorAlert.classList.remove('d-none');
+                    
+                    // Show login button again
+                    adminLoginBtn.classList.remove('d-none');
+                    adminLoginLoadingBtn.classList.add('d-none');
+                }
+            });
+        });
+
+        function togglePassword() {
+            const passwordInput = document.getElementById('adminPassword');
+            const toggleIcon = document.querySelector('.password-toggle i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('bi-eye');
+                toggleIcon.classList.add('bi-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('bi-eye-slash');
+                toggleIcon.classList.add('bi-eye');
+            }
+        }
+
+        // This function should be called at the start of all admin pages
+        function checkAdminSession() {
+            if (!localStorage.getItem('admin_id')) {
+                window.location.href = 'admin_login.html';
+            }
+        }
+
+        // This function can be used for logout
+        function adminLogout() {
+            localStorage.removeItem('admin_id');
+            localStorage.removeItem('admin_username');
+            window.location.href = 'admin_login.html';
+        }
+    </script>
+</body>
+</html>

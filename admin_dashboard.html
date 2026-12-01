@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Event Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style/admin-style.css">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block bg-dark sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <div class="text-center mb-4">
+                        <h5 class="text-white">Admin Panel</h5>
+                        <p class="text-white-50" id="adminUsername">Welcome, Admin</p>
+                    </div>
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#" id="dashboardLink">
+                                <i class="bi bi-speedometer2 me-2"></i>Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" id="seminarsLink">
+                                <i class="bi bi-calendar-event me-2"></i>Events
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" id="speakersLink">
+                                <i class="bi bi-person-badge me-2"></i>Speakers
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" id="registrationsLink">
+                                <i class="bi bi-people me-2"></i>Registrations
+                            </a>
+                        </li>
+                        <li class="nav-item mt-5">
+                            <a class="nav-link text-danger" href="#" id="logoutBtn">
+                                <i class="bi bi-box-arrow-right me-2"></i>Logout
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2" id="pageTitle">Dashboard</h1>
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <button type="button" class="btn btn-sm btn-outline-secondary d-md-none" id="sidebarToggle">
+                            <i class="bi bi-list"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dashboard Overview Section -->
+                <div id="dashboardSection" class="content-section">
+                    <div class="row">
+                        <div class="col-md-4 mb-4">
+                            <div class="card bg-primary text-white h-100">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="text-uppercase">Total Events</h6>
+                                            <h1 class="display-4" id="totalSeminars">0</h1>
+                                        </div>
+                                        <i class="bi bi-calendar-event display-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-footer d-flex align-items-center justify-content-between">
+                                    <a class="small text-white stretched-link" href="#" id="viewSeminarsLink">View Details</a>
+                                    <div class="small text-white"><i class="bi bi-chevron-right"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card bg-success text-white h-100">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="text-uppercase">Total Speakers</h6>
+                                            <h1 class="display-4" id="totalSpeakers">0</h1>
+                                        </div>
+                                        <i class="bi bi-person-badge display-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-footer d-flex align-items-center justify-content-between">
+                                    <a class="small text-white stretched-link" href="#seminarsSection" id="viewSpeakersLink">View Details</a>
+                                    <div class="small text-white"><i class="bi bi-chevron-right"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card bg-warning text-white h-100">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="text-uppercase">Total Registrations</h6>
+                                            <h1 class="display-4" id="totalRegistrations">0</h1>
+                                        </div>
+                                        <i class="bi bi-people display-4"></i>
+                                    </div>
+                                </div>
+                                <div class="card-footer d-flex align-items-center justify-content-between">
+                                    <a class="small text-white stretched-link" href="#" id="viewRegistrationsLink">View Details</a>
+                                    <div class="small text-white"><i class="bi bi-chevron-right"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-header">
+                                    <h5 class="card-title">Pending Registrations</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-striped table-sm">
+                                            <thead>
+                                                <tr>
+                                                    <th>Attendee</th>
+                                                    <th>Event</th>
+                                                    <th>Date</th>
+                                                    <th>Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="pendingRegistrationsTable">
+                                                <tr>
+                                                    <td colspan="4" class="text-center">No pending registrations</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-header">
+                                    <h5 class="card-title">Upcoming Events</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-striped table-sm">
+                                            <thead>
+                                                <tr>
+                                                    <th>Event</th>
+                                                    <th>Date</th>
+                                                    <th>Registrations</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="upcomingSeminarsTable">
+                                                <tr>
+                                                    <td colspan="3" class="text-center">No upcoming Events</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                
+
+                <!-- Seminars Management Section -->
+                <div id="seminarsSection" class="content-section d-none">
+                    <!-- ... existing seminars section ... -->
+                    <div class="d-flex justify-content-between mb-3">
+                        <h3>Manage Event</h3>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addSeminarModal">
+                            <i class="bi bi-plus-circle me-2"></i>Add New Event
+                        </button>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-striped table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Name</th>
+                                            <th>Capacity</th>
+                                            <th>Date</th>
+                                            <th>Time</th>
+                                            <th>Location</th>
+                                            <th>Speaker</th>
+                                            <th>Registrations</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="seminarsTable">
+                                        <tr>
+                                            <td colspan="8" class="text-center">No seminars found</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Speakers Management Section -->
+                <div id="speakersSection" class="content-section d-none">
+                    <!-- ... existing speakers section ... -->
+                    <div class="d-flex justify-content-between mb-3">
+                        <h3>Manage Speakers</h3>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addSpeakerModal">
+                            <i class="bi bi-plus-circle me-2"></i>Add New Speaker
+                        </button>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-striped table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>First Name</th>
+                                            <th>Last Name</th>
+                                            <th>Expertise</th>
+                                            <th>Email</th>
+                                            <th>Phone</th>
+                                            <th>Bio</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="speakersTable">
+                                        <tr>
+                                            <td colspan="7" class="text-center">Loading speakers...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Registrations Management Section -->
+                <div id="registrationsSection" class="content-section d-none">
+                    <!-- ... existing registrations section ... -->
+                    <!-- In the registrationsSection div, replace the header section with this: -->
+                    <div class="d-flex justify-content-between mb-3">
+                        <h3>Manage Registrations</h3>
+                        <button class="btn btn-success" id="exportRegistrationsBtn">
+                            <i class="bi bi-file-earmark-excel me-2"></i>Export to Excel
+                        </button>
+                    </div>
+
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5>Filter Registrations</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <label for="filterSeminar" class="form-label">Event</label>
+                                    <select class="form-select" id="filterSeminar">
+                                        <option value="">All Events</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="filterDate" class="form-label">Date Range</label>
+                                    <input type="date" class="form-control" id="filterDate">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="filterSearch" class="form-label">Search</label>
+                                    <input type="text" class="form-control" id="filterSearch" placeholder="Name, Email, Phone...">
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-end">
+                                <button class="btn btn-secondary me-2" id="resetFiltersBtn">Reset Filters</button>
+                                <button class="btn btn-primary" id="applyFiltersBtn">Apply Filters</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <!-- In registrationsSection -->
+                                <table class="table table-striped table-hover">
+                                  <!-- In the registrations table thead -->
+                                    <thead>
+                                        <tr>
+                                            <th>Name</th>
+                                            <th>Email</th>
+                                            <th>Phone</th>
+                                            <th>Event</th>
+                                            <th>Registration Date</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+
+<!-- In the registrations table tbody (the existing part will be updated by JavaScript) -->
+                                    <tbody id="registrationsTable">
+                                        <tr>
+                                            <td colspan="7" class="text-center">No registrations found</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Seminar Modal -->
+                <!-- ... existing modals ... -->
+                <div class="modal fade" id="addSeminarModal" tabindex="-1" aria-labelledby="addSeminarModalLabel" aria-hidden="true">
+                    <div class="modal-dialog modal-lg">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="addSeminarModalLabel">Add New Event</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <form id="addSeminarForm">
+                                    <div class="row mb-3">
+                                        <div class="col-md-8">
+                                            <label for="seminarTitle" class="form-label">Name</label>
+                                            <input type="text" class="form-control" id="seminarTitle" name="title" required>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-md-4">
+                                            <label for="seminarCapacity" class="form-label">No. Of Seats</label>
+                                            <input type="number" class="form-control" id="seminarCapacity" name="capacity" required min="1">
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-md-4">
+                                            <label for="seminarDate" class="form-label">Date*</label>
+                                            <input type="date" class="form-control" id="seminarDate" name="date" required>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label for="seminarStartTime" class="form-label">Start Time*</label>
+                                            <input type="time" class="form-control" id="seminarStartTime" name="start_time" required>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label for="seminarEndTime" class="form-label">End Time*</label>
+                                            <input type="time" class="form-control" id="seminarEndTime" name="end_time" required>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="seminarLocation" class="form-label">Location*</label>
+                                        <input type="text" class="form-control" id="seminarLocation" name="location" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="seminarSpeaker" class="form-label">Speaker*</label>
+                                        <div class="input-group">
+                                            <select class="form-select" id="seminarSpeaker" name="speaker" required>
+                                                <option value="">Select Speaker</option>
+                                            </select>
+                                            <button class="btn btn-outline-secondary" type="button" id="addNewSpeakerBtn">
+                                                <i class="bi bi-plus"></i> New Speaker
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="seminarDescription" class="form-label">Description*</label>
+                                        <textarea class="form-control" id="seminarDescription" name="description" rows="3" required></textarea>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                <button type="button" class="btn btn-primary" id="saveSeminarBtn">Save Seminar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Add Speaker Modal -->
+                <div class="modal fade" id="addSpeakerModal" tabindex="-1" aria-labelledby="addSpeakerModalLabel" aria-hidden="true">
+                    <div class="modal-dialog modal-lg">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="addSpeakerModalLabel">Add New Speaker</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <form id="addSpeakerForm">
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label for="speakerFirstName" class="form-label">First Name*</label>
+                                            <input type="text" class="form-control" id="speakerFirstName" name="first_name" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="speakerLastName" class="form-label">Last Name*</label>
+                                            <input type="text" class="form-control" id="speakerLastName" name="last_name" required>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label for="speakerEmail" class="form-label">Email*</label>
+                                            <input type="email" class="form-control" id="speakerEmail" name="email" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="speakerPhone" class="form-label">Phone*</label>
+                                            <input type="tel" class="form-control" id="speakerPhone" name="phone" required>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="speakerExpertise" class="form-label">Expertise*</label>
+                                        <input type="text" class="form-control" id="speakerExpertise" name="expertise" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="speakerBio" class="form-label">Biography*</label>
+                                        <textarea class="form-control" id="speakerBio" name="bio" rows="3" required></textarea>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                <button type="button" class="btn btn-primary" id="saveSpeakerBtn">Save Speaker</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Add Registration Modal -->
+                <div class="modal fade" id="addRegistrationModal" tabindex="-1" aria-labelledby="addRegistrationModalLabel" aria-hidden="true">
+                    <div class="modal-dialog modal-lg">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="addRegistrationModalLabel">Add New Registration</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <form id="addRegistrationForm">
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label for="registrationName" class="form-label">Name*</label>
+                                            <input type="text" class="form-control" id="registrationName" name="name" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="registrationEmail" class="form-label">Email*</label>
+                                            <input type="email" class="form-control" id="registrationEmail" name="email" required>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label for="registrationPhone" class="form-label">Phone*</label>
+                                            <input type="tel" class="form-control" id="registrationPhone" name="phone" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="registrationSeminar" class="form-label">Seminar*</label>
+                                            <select class="form-select" id="registrationSeminar" name="seminar" required>
+                                                <option value="">Select Seminar</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="registrationDate" class="form-label">Registration Date*</label>
+                                        <input type="date" class="form-control" id="registrationDate" name="date" required>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                <button type="button" class="btn btn-primary" id="saveRegistrationBtn">Save Registration</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+                <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+                <script src="js/admin.js"></script>
+            </main>
+        </div>
+    </div>
+</body>
+</html>
